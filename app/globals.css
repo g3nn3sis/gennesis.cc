@@ -113,6 +113,12 @@ body {
     z-index: 1;
 }
 
+.fire-row {
+    display: block;
+    flex: 0 0 auto;
+    white-space: pre;
+}
+
 .fire .c1 { color: #4a0d00; }
 .fire .c2 { color: #a22800; }
 .fire .c3 { color: #e05000; }
@@ -833,8 +839,8 @@ a:hover, button:hover, img:hover, .content p:hover {
     flex-shrink: 0;
     width: 7.5rem;
     height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
+    aspect-ratio: 1200 / 630;
+    object-fit: contain;
     border: 1px solid rgba(255, 255, 255, 0.18);
     background: #000000;
 }

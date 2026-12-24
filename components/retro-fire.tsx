@@ -155,10 +155,11 @@ export default function RetroFire() {
         }
 
         if (openClass) parts.push("</span>");
-        lines.push(parts.join(""));
+        // Each row is one flex item; colored glyph spans stay inline within that row.
+        lines.push('<span class="fire-row">' + parts.join("") + "</span>");
       }
 
-      stage.innerHTML = lines.join("\n");
+      stage.innerHTML = lines.join("");
     };
 
     const layout = () => {
@@ -177,7 +178,7 @@ export default function RetroFire() {
       const characterWidth = Math.max(1, probe.getBoundingClientRect().width);
       probe.remove();
 
-      columns = Math.max(1, Math.floor(stage.clientWidth / characterWidth));
+      columns = Math.max(1, Math.ceil(stage.clientWidth / characterWidth));
       rows = Math.max(2, Math.floor(stage.clientHeight / fontSize));
       grid = Array.from({ length: rows }, () => new Float32Array(columns));
       embers = [];
